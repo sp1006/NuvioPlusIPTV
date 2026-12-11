@@ -108,7 +108,7 @@ jobs:
           chmod +x gradlew
           # Maven Central sometimes answers "429 Too Many Requests" to shared CI machines, so retry.
           for attempt in 1 2 3 4; do
-            ./gradlew :app:assembleFullRelease --parallel --build-cache \
+            ./gradlew :app:assembleFullRelease --parallel --build-cache -PdisableInAppUpdates=true \
               -x lintVitalAnalyzeFullRelease -x lintVitalReportFullRelease -x lintVitalFullRelease && exit 0
             echo "Build attempt $attempt failed; waiting before retrying"
             sleep $((attempt * 60))

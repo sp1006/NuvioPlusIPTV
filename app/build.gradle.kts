@@ -203,7 +203,9 @@ android {
         create("full") {
             dimension = "distribution"
             buildConfigField("boolean", "FEATURE_PLUGINS_ENABLED", "true")
-            buildConfigField("boolean", "FEATURE_IN_APP_UPDATES_ENABLED", "true")
+            // -PdisableInAppUpdates=true hides the update banner (used by the fork's sideload build,
+            // whose updates would otherwise replace it with the upstream release).
+            buildConfigField("boolean", "FEATURE_IN_APP_UPDATES_ENABLED", if (project.hasProperty("disableInAppUpdates")) "false" else "true")
             buildConfigField("boolean", "FEATURE_IN_APP_TRAILERS_ENABLED", "true")
             buildConfigField("boolean", "FEATURE_EXTERNAL_TRAILERS_ENABLED", "true")
             buildConfigField("boolean", "FEATURE_EXTERNAL_PLAYBACK_KEEP_ALIVE_ENABLED", "true")
