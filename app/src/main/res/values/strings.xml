@@ -3612,6 +3612,7 @@
     <string name="shuffle_choose_episodes">Choose which episodes to shuffle.</string>
     <string name="shuffle_preview_title">Your episode</string>
     <string name="shuffle_play_episode">Play episode</string>
+    <string name="shuffle_play_in_order">Play, then continue in order</string>
     <string name="shuffle_again">Shuffle again</string>
     <string name="shuffle_only_episode">This is the only episode in your selection.</string>
     <string name="shuffle_artwork_hidden">Artwork hidden to avoid spoilers</string>

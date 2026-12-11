@@ -59,14 +59,15 @@ internal fun EpisodeShuffleDialog(
     val focusAll = includeWatched || unwatchedCount == 0
     val previewEpisode = if (starting) selectedEpisode else selectedEpisode?.let { readyPicker?.find(it.id, includeWatched) }
 
-    fun playEpisode(play: (Video) -> Unit) {
+    fun playEpisode(inOrder: Boolean = false, play: (Video) -> Unit) {
         if (starting) return
         val episode = previewEpisode ?: return
         selectedEpisode = episode
         starting = true
         scope.launch {
             try {
-                if (onSaveSettings(EpisodeShuffleSettings(enabled = true, includeWatched = includeWatched))) play(episode)
+                // Shuffle off means the player's normal next-episode autoplay continues chronologically.
+                if (onSaveSettings(EpisodeShuffleSettings(enabled = !inOrder, includeWatched = includeWatched))) play(episode)
             } finally {
                 starting = false
             }
@@ -85,9 +86,10 @@ internal fun EpisodeShuffleDialog(
             canShuffleAgain = (readyPicker?.count(includeWatched) ?: 0) > 1,
             starting = starting,
             onBack = { if (!starting) selectedEpisode = null },
-            onPlay = { playEpisode(onPlay) },
-            onPlayManually = { playEpisode(onPlayManually) },
-            onStartFromBeginning = { playEpisode(onStartFromBeginning) },
+            onPlay = { playEpisode(play = onPlay) },
+            onPlayInOrder = { playEpisode(inOrder = true, play = onPlay) },
+            onPlayManually = { playEpisode(play = onPlayManually) },
+            onStartFromBeginning = { playEpisode(play = onStartFromBeginning) },
             onShuffleAgain = { if (!starting) selectedEpisode = readyPicker?.pick(includeWatched) }
         )
         return

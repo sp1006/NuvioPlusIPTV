@@ -69,6 +69,7 @@ internal fun EpisodeShufflePreview(
     starting: Boolean,
     onBack: () -> Unit,
     onPlay: () -> Unit,
+    onPlayInOrder: () -> Unit,
     onPlayManually: () -> Unit,
     onStartFromBeginning: () -> Unit,
     onShuffleAgain: () -> Unit
@@ -160,6 +161,12 @@ internal fun EpisodeShufflePreview(
                             restoreFocusToken = restorePlayFocusToken,
                             modifier = Modifier.focusProperties { up = backFocus; down = FocusRequester.Cancel }
                         )
+                        Button(
+                            onClick = { if (!starting) onPlayInOrder() },
+                            modifier = Modifier.focusProperties { up = backFocus; down = FocusRequester.Cancel }
+                        ) {
+                            Text(stringResource(R.string.shuffle_play_in_order))
+                        }
                         if (canShuffleAgain) {
                             Button(
                                 onClick = { if (!starting) onShuffleAgain() },
