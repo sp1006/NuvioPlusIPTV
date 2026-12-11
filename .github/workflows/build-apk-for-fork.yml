@@ -106,8 +106,14 @@ jobs:
           LIVETV_APP_KEY: ${{ secrets.LIVETV_APP_KEY }}
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleFullRelease --parallel --build-cache \
-            -x lintVitalAnalyzeFullRelease -x lintVitalReportFullRelease -x lintVitalFullRelease
+          # Maven Central sometimes answers "429 Too Many Requests" to shared CI machines, so retry.
+          for attempt in 1 2 3 4; do
+            ./gradlew :app:assembleFullRelease --parallel --build-cache \
+              -x lintVitalAnalyzeFullRelease -x lintVitalReportFullRelease -x lintVitalFullRelease && exit 0
+            echo "Build attempt $attempt failed; waiting before retrying"
+            sleep $((attempt * 60))
+          done
+          exit 1
 
       - name: Collect the APK
         run: |
